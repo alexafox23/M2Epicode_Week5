@@ -131,6 +131,32 @@ INSERT INTO `invoices` VALUES (1,'MR001MED',700.00),(2,'MP002SML',250.00),(3,'HF
 UNLOCK TABLES;
 
 --
+-- Table structure for table `multi_res`
+--
+
+DROP TABLE IF EXISTS `multi_res`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `multi_res` (
+  `ReservationID` varchar(45) NOT NULL,
+  `RoomNumber` int NOT NULL,
+  PRIMARY KEY (`ReservationID`,`RoomNumber`),
+  KEY `FK_multiRes_Room_idx` (`RoomNumber`),
+  CONSTRAINT `FK_multiRes_Res` FOREIGN KEY (`ReservationID`) REFERENCES `reservations` (`ReservationID`),
+  CONSTRAINT `FK_multiRes_Room` FOREIGN KEY (`RoomNumber`) REFERENCES `rooms` (`RoomNumber`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `multi_res`
+--
+
+LOCK TABLES `multi_res` WRITE;
+/*!40000 ALTER TABLE `multi_res` DISABLE KEYS */;
+/*!40000 ALTER TABLE `multi_res` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `reservations`
 --
 
@@ -202,4 +228,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-03-21 23:06:00
+-- Dump completed on 2026-03-31 18:47:01
